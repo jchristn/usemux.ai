@@ -395,6 +395,16 @@ h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
 .step h3 { font-size: 17px; margin-bottom: 10px; }
 .step p { font-size: 14px; color: var(--text-secondary); margin-bottom: 16px; line-height: 1.6; }
 .cmd-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--bg-code); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 11px 14px; }
+.cmd-note { font-size: 13px; color: var(--text-tertiary); margin: 8px 0 14px; line-height: 1.5; }
+.cmd-note a { color: var(--accent); }
+.hero-install { max-width: 560px; margin: 0 auto 26px; text-align: left; min-width: 0; }
+.hero-install .cmd-row code, .step .cmd-row code { min-width: 0; }
+.cmd-row.wrap code { white-space: normal; overflow-wrap: anywhere; }
+.nav-links a, .nav-login { white-space: nowrap; }
+.step { min-width: 0; }
+.cmd-note code { overflow-wrap: anywhere; }
+.hero-install .cmd-row + .cmd-row { margin-top: 10px; }
+.hero-install .cmd-note { text-align: center; margin-bottom: 0; }
 .cmd-row code { font-family: var(--font-mono); font-size: 12.8px; color: var(--lime); overflow-x: auto; white-space: nowrap; }
 
 /* ============================= DOCS ============================= */
@@ -489,6 +499,7 @@ h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
   <div class="nav-inner">
     <a href="#" class="nav-brand"><img src="assets/logo-green.png" alt="mux logo"></a>
     <div class="nav-links" id="navLinks">
+      <a href="#new">New</a>
       <a href="#surfaces">Surfaces</a>
       <a href="#cloud">Cloud</a>
       <a href="#showcase">Interface</a>
@@ -515,7 +526,7 @@ h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
 <header class="hero">
   <div class="container">
     <img src="assets/logo-green.png" alt="mux" class="hero-logo fade-in">
-    <div class="hero-badge fade-in d1"><span class="pill">Released</span><span>Open source &middot; MIT licensed &middot; .NET 8 / 10</span></div>
+    <div class="hero-badge fade-in d1"><span class="pill">Released</span><span>Open source &middot; MIT licensed &middot; v3.1</span></div>
     <h1 class="fade-in d2">
       <span class="line"><span class="beat">Your AI agent.</span> <span class="beat">Your models.</span></span>
       <span class="line"><span class="beat">Your infra.</span> <span class="beat gradient-text">Anywhere.</span></span>
@@ -533,6 +544,13 @@ h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
       <a href="https://app.usemux.ai/signup" class="btn btn-secondary btn-lg">Sign up for Mux Cloud</a>
       <p class="hero-login">Use your machines from any browser or your phone. Already have an account? <a href="https://app.usemux.ai/login">Log in</a></p>
     </div>
+    <div class="hero-install fade-in d4">
+      <div class="cmd-row wrap"><code>curl -fsSL https://usemux.ai/install.sh | sh</code>
+        <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy" data-copy="curl -fsSL https://usemux.ai/install.sh | sh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
+      <div class="cmd-row wrap"><code>irm https://usemux.ai/install.ps1 | iex</code>
+        <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy" data-copy="irm https://usemux.ai/install.ps1 | iex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
+      <p class="cmd-note">One line installs the <code>mux</code> command on macOS and Linux (first) or Windows PowerShell (second). No admin rights, and the download is checked against the release's checksums.</p>
+    </div>
     <div class="hero-meta fade-in d5">
       <span><span class="dot"></span> Local or remote inference</span>
       <span><span class="dot"></span> TUI &middot; Desktop &middot; Web &middot; IDE</span>
@@ -544,17 +562,17 @@ h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
       <div class="terminal">
         <div class="terminal-bar">
           <span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span>
-          <span class="ttitle">mux &mdash; ~/projects/checkout-service</span>
+          <span class="ttitle">mux: ~/projects/checkout-service</span>
         </div>
         <div class="terminal-body">
 <div class="ln"><span class="t-prompt">mux&gt;</span> <span class="t-cmd">refactor PaymentService to be async, then run the tests</span></div>
 <div class="ln">&nbsp;</div>
 <div class="ln"><span class="t-tool">&#10003; read_file</span> <span class="t-dim">PaymentService.cs (4 ms)</span></div>
-<div class="ln"><span class="t-tool">&#10003; edit_file</span> <span class="t-dim">PaymentService.cs &mdash; 6 hunks applied</span></div>
+<div class="ln"><span class="t-tool">&#10003; edit_file</span> <span class="t-dim">PaymentService.cs, 6 hunks applied</span></div>
 <div class="ln"><span class="t-tool">&#10003; run_process</span> <span class="t-dim">dotnet test (8.2 s)</span></div>
 <div class="ln"><span class="t-str">&nbsp;&nbsp;Passed!</span> <span class="t-dim">42 tests, 0 failed</span></div>
 <div class="ln">&nbsp;</div>
-<div class="ln"><span class="t-cmd">Done. PaymentService is now fully async &mdash; all 42 tests pass.</span></div>
+<div class="ln"><span class="t-cmd">Done. PaymentService is now fully async. All 42 tests pass.</span></div>
 <div class="ln">&nbsp;</div>
 <div class="ln"><span class="t-dim">endpoint </span><span class="t-key">gpt-oss:120b</span><span class="t-dim"> &middot; ollama &middot; TTFT 3.3s &middot; 16.2k in / 2.0k out</span></div>
 <div class="ln"><span class="t-prompt">mux&gt;</span> <span class="t-cursor"></span></div>
@@ -581,6 +599,68 @@ h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
       <span class="backend-chip"><span class="bd"></span>Gemini</span>
       <span class="backend-chip"><span class="bd"></span>Vertex AI</span>
       <span class="backend-chip"><span class="bd"></span>Any OpenAI-compatible API</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== NEW IN 3.1 ==================== -->
+<section class="section" id="new">
+  <div class="container">
+    <div class="section-head center fade-in">
+      <span class="eyebrow">New in 3.1</span>
+      <h2>More control, fewer interruptions</h2>
+      <p>mux 3.1 is about trusting the agent with longer jobs: it checks its own work, asks only when your rules say so, takes direction mid-run, and tells you what it is costing. Every feature works the same in the terminal, the desktop app, the dashboard, VS Code, and Mux Cloud.</p>
+    </div>
+    <div class="features-grid">
+
+      <div class="feature fade-in">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><polyline points="9 12 11 14 15 10"/></svg></div>
+        <h3>Approval rules</h3>
+        <p>Stop answering the same prompt twice. Allow <code>dotnet test *</code>, ask before anything touches <code>deploy/**</code>, and hard-deny <code>rm -rf *</code> even under <code>--yolo</code>. Rules match the command, the path, the host, or the arguments; save one straight from an approval prompt with "Always allow", and keep project rules in <code>.mux/settings.json</code>.</p>
+      </div>
+
+      <div class="feature fade-in d1">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+        <h3>Verify after changes</h3>
+        <p>Set a check such as <code>dotnet test</code> or <code>npm run lint &amp;&amp; npm test</code>. When a run changes files, mux runs it before calling the job done, and a failure goes back to the model with the output so it can fix the cause. You set how many tries it gets (two by default), and <code>--verify</code> or <code>--no-verify</code> changes it for one run.</p>
+      </div>
+
+      <div class="feature fade-in d2">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <h3>Live model pricing</h3>
+        <p>Costs in <code>/usage</code>, the dashboard, and every run stay current without hand-editing <code>pricing.json</code>. Point <code>pricing.source</code> at <a href="https://weathertop.info" target="_blank" rel="noopener">Weathertop</a> and mux pulls published list prices in the background, caches them, and keeps your own entries as overrides. Pricing sources are pluggable, so other providers can be added.</p>
+      </div>
+
+      <div class="feature fade-in">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 8v4l2 2"/></svg></div>
+        <h3>Retry a turn</h3>
+        <p>Did not like the answer? <code>/retry</code> puts the files and the conversation back to before the last turn and runs it again, or runs your edited prompt instead. <code>/undo --conversation</code> rewinds without rerunning, and <code>/redo</code> brings it all back. The dashboard, desktop app, and VS Code have it too, one click on the last turn.</p>
+      </div>
+
+      <div class="feature fade-in d1">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h12"/><path d="M12 6l6 6-6 6"/><path d="M20 4v16"/></svg></div>
+        <h3>Steer a running turn</h3>
+        <p>Spot the agent heading the wrong way? Press Ctrl+Enter (or <b>Send now</b> on the other surfaces) and your message reaches the model before its next step, without stopping the run or cutting into a tool call. Enter still queues a message for after the turn.</p>
+      </div>
+
+      <div class="feature fade-in d2">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v3a3 3 0 0 0 3 3h6"/><path d="M18 15V9"/></svg></div>
+        <h3>Model routing and spend caps</h3>
+        <p>Rules pick the endpoint for each model call, so planning can go to a hosted model while subagents and compaction stay on a local one. Per-run and per-day dollar caps stop a runaway job cleanly, with the reason shown on every surface.</p>
+      </div>
+
+      <div class="feature fade-in">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><path d="M12 15V3"/></svg></div>
+        <h3>MCP import</h3>
+        <p>Already set up MCP servers in Claude Desktop, Claude Code, Cursor, VS Code, Codex, or Gemini CLI? <code>mux mcp import</code> finds them, asks once per source, skips duplicates, and keeps secrets as <code>${VAR}</code> references unless you say otherwise. It never scans on its own.</p>
+      </div>
+
+      <div class="feature fade-in d1">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/><polyline points="9 16 11 18 15 14"/></svg></div>
+        <h3>Signed updates</h3>
+        <p><code>mux update</code> keeps a one-line install current, and only installs a release whose checksums carry a valid signature from the mux release key. Package-manager and installer copies are left alone; mux tells you the right command instead. The daily check can be turned off with <code>update.autoCheck</code>.</p>
+      </div>
+
     </div>
   </div>
 </section>
@@ -613,14 +693,14 @@ h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
         <div class="surface-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
         <span class="cmd">mux serve</span>
         <h3>Local web dashboard</h3>
-        <p>A loopback-bound, token-guarded REST + WebSocket API with a self-contained single-page dashboard &mdash; chat, configuration, sessions, and usage/pricing analytics, with a full OpenAPI 3.0 document and Swagger UI. Hosted by a cross-platform system-tray agent that every surface starts for you.</p>
+        <p>A loopback-bound, token-guarded REST + WebSocket API with a self-contained single-page dashboard: chat, configuration, sessions, and usage/pricing analytics, with a full OpenAPI 3.0 document and Swagger UI. Hosted by a cross-platform system-tray agent that every surface starts for you.</p>
       </div>
 
       <div class="surface-card fade-in d3">
         <div class="surface-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></div>
         <span class="cmd">VS Code</span>
         <h3>IDE-integrated (VS Code)</h3>
-        <p>mux where you already write code: a streaming chat panel with in-editor tool approvals, inline commands and code actions (explain, fix, generate tests, refactor, commit message), editor context injection, config management, and the same shared sessions &mdash; over the local mux server.</p>
+        <p>mux where you already write code: a streaming chat panel with in-editor tool approvals, inline commands and code actions (explain, fix, generate tests, refactor, commit message), editor context injection, config management, and the same shared sessions, all over the local mux server.</p>
         <a class="surface-link" href="https://marketplace.visualstudio.com/items?itemName=usemux.mux-ai" target="_blank" rel="noopener">Install from the VS Code Marketplace &rarr;</a>
       </div>
 
@@ -694,7 +774,7 @@ h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
         <p>Your machines in your pocket: see what is running, read and continue conversations, approve tools, and get a notification when a run needs you or finishes.</p>
         <p class="setup-intro">The app connects to mux running on your own computer. To get set up:</p>
         <ol class="setup-steps">
-          <li><span><b>Install mux on your computer</b> from the <a href="https://github.com/jchristn/Mux/releases/tag/v2.0.0" target="_blank" rel="noopener">latest release</a> and point it at your model runners (Ollama, vLLM, OpenAI, Anthropic, and <a href="#start">others</a>).</span></li>
+          <li><span><b>Install mux on your computer</b> with the <a href="#start">one-line installer</a> or the <a href="https://github.com/jchristn/Mux/releases/latest" target="_blank" rel="noopener">latest release</a> and point it at your model runners (Ollama, vLLM, OpenAI, Anthropic, and <a href="#start">others</a>).</span></li>
           <li><span><b>Install the Mux Cloud app</b> on your phone or tablet from the <a href="https://apps.apple.com/us/app/mux-cloud/id6837555331" target="_blank" rel="noopener">App Store</a> or <a href="https://play.google.com/store/apps/details?id=ai.usemux.app" target="_blank" rel="noopener">Google Play</a>.</span></li>
           <li><span><b>Create a Mux Cloud account</b> at <a href="https://app.usemux.ai/signup">app.usemux.ai/signup</a>.</span></li>
           <li><span><b>Link your computer</b> by running <code>mux cloud login</code> in a terminal on it, then sign in to the app with the same account.</span></li>
@@ -714,17 +794,17 @@ h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
     <div class="section-head center fade-in">
       <span class="eyebrow">See it work</span>
       <h2>The same agent, on every surface</h2>
-      <p>mux turns the model into a real system operator &mdash; reading and writing files, running commands, browsing the web &mdash; and gives it to you in the terminal, the browser, a native desktop app, and on your phone.</p>
+      <p>mux turns the model into a real system operator (reading and writing files, running commands, browsing the web) and gives it to you in the terminal, the browser, a native desktop app, and on your phone.</p>
     </div>
 
     <div class="showcase-row fade-in">
       <div class="sc-text">
         <h3>The terminal UI, doing real work</h3>
-        <p>Ask in plain language and watch mux read files, write code, run commands, and search &mdash; each tool call part of the transcript, with a live sidebar tracking status, reasoning effort, time-to-first-token, context, and tokens per turn.</p>
+        <p>Ask in plain language and watch mux read files, write code, run commands, and search, with each tool call part of the transcript, with a live sidebar tracking status, reasoning effort, time-to-first-token, context, and tokens per turn.</p>
         <ul class="sc-list">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span><b>Approval modal</b> &mdash; approve once, deny, or auto-approve for the session</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span><b>Approval modal</b>: approve once, deny, or auto-approve for the session</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span><b>Concurrent background jobs</b> under a single-writer edit lease</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span><b>Sandboxing</b> &mdash; <code>read-only</code>, <code>workspace-write</code>, or unrestricted, plus tool allow/deny globs</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span><b>Sandboxing</b>: <code>read-only</code>, <code>workspace-write</code>, or unrestricted, plus tool allow/deny globs</span></li>
         </ul>
       </div>
       <div class="sc-visual"><img src="assets/screenshots/tui-1.png" alt="mux terminal UI generating a FastAPI app with a live session sidebar showing effort, TTFT, and token stats" loading="lazy"></div>
@@ -733,10 +813,10 @@ h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
     <div class="showcase-row reverse fade-in">
       <div class="sc-text">
         <h3>A dashboard for the whole workspace</h3>
-        <p>Run <code>mux serve</code> and drive everything from the browser &mdash; a token-guarded local dashboard with chat, sessions, and usage analytics, plus one-glance counts of your endpoints, MCP servers, prompts, subagents, skills, hooks, and keybindings.</p>
+        <p>Run <code>mux serve</code> and drive everything from the browser: a token-guarded local dashboard with chat, sessions, and usage analytics, plus one-glance counts of your endpoints, MCP servers, prompts, subagents, skills, hooks, and keybindings.</p>
         <ul class="sc-list">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span><b>Loopback-bound</b> and bearer-token guarded, hosted by a system-tray agent</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span><b>Manage everything in-browser</b> &mdash; endpoints, MCP, prompts, subagents, and skills</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span><b>Manage everything in-browser</b>: endpoints, MCP, prompts, subagents, and skills</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span><b>Health, uptime, and active config</b> at a glance</span></li>
         </ul>
       </div>
@@ -748,7 +828,7 @@ h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
         <h3>A native desktop app for daily driving</h3>
         <p><code>mux Desktop</code> links the engine in-process: streaming chat with Markdown, tables, and syntax-highlighted code; parallel conversation tabs that each run their own agent turn concurrently; AI-summarized titles; a command palette; and the full configuration surface.</p>
         <ul class="sc-list">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span><b>Parallel tabs</b> &mdash; switch between conversations mid-turn without blocking</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span><b>Parallel tabs</b>: switch between conversations mid-turn without blocking</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span><b>11 languages</b> with a live switcher and right-to-left support, plus a <b>high-contrast</b> theme</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Per-response copy, rename, export, bulk-delete, and a <code>Ctrl+K</code> command palette</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>The same <b>endpoints, MCP, skills, and subagents</b> managers, natively</span></li>
@@ -760,7 +840,7 @@ h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
     <div class="showcase-row reverse fade-in">
       <div class="sc-text">
         <h3>Observability, built in</h3>
-        <p>Every model call is recorded to a local SQLite database &mdash; tokens, cost, latency, time-to-first-token, streaming, throughput, and the reasoning effort actually sent. The same charts, computed by one shared query service, appear in the terminal, the desktop app, the web dashboard, and VS Code, so the numbers match everywhere.</p>
+        <p>Every model call is recorded to a local SQLite database: tokens, cost, latency, time-to-first-token, streaming, throughput, and the reasoning effort actually sent. The same charts, computed by one shared query service, appear in the terminal, the desktop app, the web dashboard, and VS Code, so the numbers match everywhere.</p>
         <ul class="sc-list">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span><b>Calls, tokens, cost, and box plots</b> for latency, TTFT, streaming, and throughput, plus a token heatmap</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span><b>Split and drill down</b> by model, endpoint, provider, or call kind, from an hour to all time; click any bucket to see its calls</span></li>
@@ -800,8 +880,8 @@ h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
   <div class="container">
     <div class="section-head center fade-in">
       <span class="eyebrow">Extend &amp; compose</span>
-      <h2>MCP, skills, and subagents &mdash; built in</h2>
-      <p>mux isn't a closed box. Plug in tool servers, encode repeatable procedures, and delegate scoped work to isolated agents &mdash; all configured in plain files or managed live in-app. It works the other way too: <code>mux mcp serve</code> makes mux itself an MCP server.</p>
+      <h2>MCP, skills, and subagents, built in</h2>
+      <p>mux isn't a closed box. Plug in tool servers, encode repeatable procedures, and delegate scoped work to isolated agents, all configured in plain files or managed live in-app. It works the other way too: <code>mux mcp serve</code> makes mux itself an MCP server.</p>
     </div>
     <div class="extend-grid">
 
@@ -811,7 +891,7 @@ h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
             <span class="ex-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.5 2.5M16.5 16.5 19 19M19 5l-2.5 2.5M7.5 16.5 5 19"/></svg></span>
             <div><h3>MCP tool servers</h3><div class="ex-tag">/mcp &middot; mcp-servers.json</div></div>
           </div>
-          <p>Define <b>stdio</b> or <b>HTTP</b> Model Context Protocol servers and mux connects live on startup &mdash; discovering each server's tools, exposing them to the model, and showing per-server connectivity, with the exact cause when one fails (connection refused, HTTP status, response body). Add, edit, or remove servers without a restart. And with <b><code>mux mcp serve</code></b> (stdio or Streamable HTTP, built on Voltaic), Claude Code, Codex, or another mux can hand mux a task through its <code>run</code> tool, under an approval ceiling you set.</p>
+          <p>Define <b>stdio</b> or <b>HTTP</b> Model Context Protocol servers and mux connects live on startup, discovering each server's tools, exposing them to the model, and showing per-server connectivity, with the exact cause when one fails (connection refused, HTTP status, response body). Add, edit, or remove servers without a restart. And with <b><code>mux mcp serve</code></b> (stdio or Streamable HTTP, built on Voltaic), Claude Code, Codex, or another mux can hand mux a task through its <code>run</code> tool, under an approval ceiling you set.</p>
         </div>
         <div class="ex-code">
           <div class="exc-head">mcp-servers.json</div>
@@ -830,7 +910,7 @@ h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
             <span class="ex-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6 4.5 2.3 7.1-6.3-4.6L5.7 21 8 14 2 9.4h7.6z"/></svg></span>
             <div><h3>Skills</h3><div class="ex-tag">/skills &middot; ~/.mux/skills</div></div>
           </div>
-          <p>Versioned <b>Markdown-plus-code</b> capabilities that turn a fuzzy request into a fixed, deterministic procedure &mdash; the Markdown carries judgment, the code carries determinism. <b>212 curated defaults</b> ship on first run, plus 166 more in 10 opt-in packs, covering git, code review, security review, dependency audits, debugging, loops, JavaScript, Python, React and the major web frameworks, Java, C/C++, Go, Rust, Ruby, PHP, .NET, Swift, Android, Flutter, read-only SQL, NoSQL, and graph databases (LiteGraph included), Docker, Kubernetes, Helm, Terraform, Ansible, Bicep, and the major clouds, each listed only where it applies. Run one with <code>/&lt;skill&gt;</code>, check skills into your repo (Claude-format skills work as-is), author your own in-app, and measure how reliably the model picks them with <code>mux skill eval</code>.</p>
+          <p>Versioned <b>Markdown-plus-code</b> capabilities that turn a fuzzy request into a fixed, deterministic procedure. The Markdown carries judgment, the code carries determinism. <b>212 curated defaults</b> ship on first run, plus 166 more in 10 opt-in packs, covering git, code review, security review, dependency audits, debugging, loops, JavaScript, Python, React and the major web frameworks, Java, C/C++, Go, Rust, Ruby, PHP, .NET, Swift, Android, Flutter, read-only SQL, NoSQL, and graph databases (LiteGraph included), Docker, Kubernetes, Helm, Terraform, Ansible, Bicep, and the major clouds, each listed only where it applies. Run one with <code>/&lt;skill&gt;</code>, check skills into your repo (Claude-format skills work as-is), author your own in-app, and measure how reliably the model picks them with <code>mux skill eval</code>.</p>
         </div>
         <div class="ex-code">
           <div class="exc-head">SKILL.md</div>
@@ -849,7 +929,7 @@ h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
             <span class="ex-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M2 21v-1a6 6 0 0 1 12 0v1M15 21v-1a5 5 0 0 1 7-4.5"/></svg></span>
             <div><h3>Subagents</h3><div class="ex-tag">spawn_subagent &middot; subagents.json</div></div>
           </div>
-          <p>Delegate a scoped sub-task to a named subagent. Each runs in an <b>isolated conversation</b> &mdash; its own system prompt, endpoint, and tool allow-list &mdash; and returns only its final answer, keeping the primary agent's context clean. Set <b><code>"isolation": "worktree"</code></b> and it works in its own git worktree on a <code>mux/</code> branch: unchanged worktrees clean themselves up, and finished work waits on its branch for you to merge.</p>
+          <p>Delegate a scoped sub-task to a named subagent. Each runs in an <b>isolated conversation</b> (its own system prompt, endpoint, and tool allow-list) and returns only its final answer, keeping the primary agent's context clean. Set <b><code>"isolation": "worktree"</code></b> and it works in its own git worktree on a <code>mux/</code> branch: unchanged worktrees clean themselves up, and finished work waits on its branch for you to merge.</p>
         </div>
         <div class="ex-code">
           <div class="exc-head">subagents.json</div>
@@ -873,20 +953,20 @@ h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
     <div class="section-head center fade-in">
       <span class="eyebrow">The full toolbox</span>
       <h2>And a whole lot more</h2>
-      <p>Beyond MCP, skills, and subagents, mux ships a deep set of capabilities for engineers building agents and agentic workflows &mdash; not a thin wrapper around a chat endpoint.</p>
+      <p>Beyond MCP, skills, and subagents, mux ships a deep set of capabilities for engineers building agents and agentic workflows. It is not a thin wrapper around a chat endpoint.</p>
     </div>
     <div class="features-grid">
 
       <div class="feature fade-in">
         <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4zM14 14h6v6h-6z"/><path d="M14 7h3a3 3 0 0 1 3 3M10 17H7a3 3 0 0 1-3-3"/></svg></div>
         <h3>Live, portable sessions</h3>
-        <p>Terminal, desktop, web, and VS Code share <b>one</b> session store, so a conversation started in any surface mirrors <b>live</b> into every other &mdash; full transcript intact, in any order, no manual refresh. Every surface can resume, rename, duplicate, export, and delete the same sessions; web chats persist server-side and record their working directory &mdash; which you can repoint mid-session with <code>/cwd</code>.</p>
+        <p>Terminal, desktop, web, and VS Code share <b>one</b> session store, so a conversation started in any surface mirrors <b>live</b> into every other, full transcript intact, in any order, no manual refresh. Every surface can resume, rename, duplicate, export, and delete the same sessions; web chats persist server-side and record their working directory, which you can repoint mid-session with <code>/cwd</code>.</p>
       </div>
 
       <div class="feature fade-in d1">
         <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
         <h3>Built-in tools</h3>
-        <p>File read / write / edit / multi-edit / delete, directory ops, glob, grep, process execution, background processes for dev servers and watchers (<code>/processes</code>), persistent memory (<code>remember</code>, <code>#</code> quick-add), <code>ask_user</code>, and rendered web retrieval &mdash; ready on turn one. Type <code>@path</code> to attach files to a prompt. Opt-in <code>bash</code> and <code>powershell</code> tools for <code>mux mcp serve</code> clients.</p>
+        <p>File read / write / edit / multi-edit / delete, directory ops, glob, grep, process execution, background processes for dev servers and watchers (<code>/processes</code>), persistent memory (<code>remember</code>, <code>#</code> quick-add), <code>ask_user</code>, and rendered web retrieval, ready on turn one. Type <code>@path</code> to attach files to a prompt. Opt-in <code>bash</code> and <code>powershell</code> tools for <code>mux mcp serve</code> clients.</p>
       </div>
 
       <div class="feature fade-in d1">
@@ -904,31 +984,31 @@ h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
       <div class="feature fade-in d3">
         <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M2 21v-1a6 6 0 0 1 12 0v1M15 21v-1a5 5 0 0 1 7-4.5"/></svg></div>
         <h3>Subagents</h3>
-        <p>Delegate a scoped sub-task with <code>spawn_subagent</code>. Each runs in an isolated conversation &mdash; its own prompt, endpoint, and tool allow-list &mdash; and returns only its final answer. Opt into a git worktree per subagent so parallel work never collides; <code>mux worktree</code> and <code>/worktrees</code> tidy up.</p>
+        <p>Delegate a scoped sub-task with <code>spawn_subagent</code>. Each runs in an isolated conversation (its own prompt, endpoint, and tool allow-list) and returns only its final answer. Opt into a git worktree per subagent so parallel work never collides; <code>mux worktree</code> and <code>/worktrees</code> tidy up.</p>
       </div>
 
       <div class="feature fade-in d4">
         <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 20 6"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></div>
         <h3>Background tasks</h3>
-        <p>The model breaks big work into a task DAG and tracks it live &mdash; pending &rarr; running &rarr; done. A <code>task_plan_updated</code> event streams to orchestrators in JSONL mode. Plan mode (<code>/plan</code>, Shift+Tab) explores read-only first, and <code>/loop</code> re-runs a prompt on an interval or self-paced.</p>
+        <p>The model breaks big work into a task DAG and tracks it live: pending &rarr; running &rarr; done. A <code>task_plan_updated</code> event streams to orchestrators in JSONL mode. Plan mode (<code>/plan</code>, Shift+Tab) explores read-only first, and <code>/loop</code> re-runs a prompt on an interval or self-paced.</p>
       </div>
 
       <div class="feature fade-in d5">
         <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.7 9.7 0 0 0-6.7 2.7L3 8"/><path d="M3 3v5h5"/></svg></div>
         <h3>Undo / redo</h3>
-        <p>In a git repo, mux snapshots the working tree before each turn so <code>/undo</code> and <code>/redo</code> roll file changes back and forward &mdash; your branch, history, and stash untouched.</p>
+        <p>In a git repo, mux snapshots the working tree before each turn so <code>/undo</code> and <code>/redo</code> roll file changes back and forward, leaving your branch, history, and stash untouched. <code>/undo --conversation</code> rewinds the chat too, and <code>/retry</code> reruns the turn.</p>
       </div>
 
       <div class="feature fade-in">
         <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="8"/><rect x="12" y="6" width="3" height="12"/><rect x="17" y="13" width="3" height="5"/></svg></div>
         <h3>Usage analytics</h3>
-        <p>Every model call is recorded to a local SQLite database &mdash; tokens, cost, time-to-first-token, latency, throughput, failures by error code. The same charts, heatmap, drill-down, and CSV export in <code>/usage</code>, the desktop app, the dashboard, and VS Code.</p>
+        <p>Every model call is recorded to a local SQLite database: tokens, cost, time-to-first-token, latency, throughput, failures by error code. The same charts, heatmap, drill-down, and CSV export in <code>/usage</code>, the desktop app, the dashboard, and VS Code.</p>
       </div>
 
       <div class="feature fade-in d1">
         <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
         <h3>Sandbox &amp; approvals</h3>
-        <p>Confinement postures (<code>read-only</code>, <code>workspace-write</code>), tool allow/deny globs, and approval policies &mdash; <code>ask</code>, <code>auto</code>, or <code>deny</code>. An optional countdown approves an unanswered prompt after <code>toolAutoApproveSeconds</code>. Or <code>--yolo</code> for full trust.</p>
+        <p>Confinement postures (<code>read-only</code>, <code>workspace-write</code>), tool allow/deny globs, and approval policies (<code>ask</code>, <code>auto</code>, or <code>deny</code>), plus <a href="#new">approval rules</a> that allow, ask, or deny by command, path, or host. An optional countdown approves an unanswered prompt after <code>toolAutoApproveSeconds</code>. Or <code>--yolo</code> for full trust.</p>
       </div>
 
       <div class="feature fade-in d2">
@@ -940,7 +1020,7 @@ h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
       <div class="feature fade-in d3">
         <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
         <h3>Reasoning effort</h3>
-        <p>One control &mdash; <code>none</code> through <code>xhigh</code> and <code>max</code> &mdash; mapped per backend: <code>reasoning.effort</code> on OpenAI's Responses API (with encrypted reasoning carried across tool calls and resume), a thinking budget for Gemini, <code>think</code> for Ollama. The effort actually sent is recorded with every call. Optionally surface the model's thinking behind a collapsible disclosure &mdash; consistent across web, desktop, and VS Code.</p>
+        <p>One control (<code>none</code> through <code>xhigh</code> and <code>max</code>) mapped per backend: <code>reasoning.effort</code> on OpenAI's Responses API (with encrypted reasoning carried across tool calls and resume), a thinking budget for Gemini, <code>think</code> for Ollama. The effort actually sent is recorded with every call. Optionally surface the model's thinking behind a collapsible disclosure, consistent across web, desktop, and VS Code.</p>
       </div>
 
       <div class="feature fade-in d4">
@@ -952,7 +1032,7 @@ h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
       <div class="feature fade-in d5">
         <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></div>
         <h3>Engine as a library</h3>
-        <p><code>Mux.Core</code> and <code>Mux.Search</code> publish to NuGet with symbols &mdash; build your own experiences on <code>AgentLoop</code>, <code>SessionStore</code>, <code>McpToolManager</code>, and more.</p>
+        <p><code>Mux.Core</code> and <code>Mux.Search</code> publish to NuGet with symbols, so you can build your own experiences on <code>AgentLoop</code>, <code>SessionStore</code>, <code>McpToolManager</code>, and more.</p>
       </div>
 
     </div>
@@ -967,7 +1047,7 @@ h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
         <div>
           <span class="eyebrow">Ridiculous configurability</span>
           <h2 style="margin-bottom:16px;">Tune every knob. <span class="gradient-text">Or none of them.</span></h2>
-          <p style="color:var(--text-secondary);font-size:16px;margin-bottom:32px;line-height:1.65;">Sensible defaults on first run, and a setting for everything underneath. Config lives in plain JSON under <code style="font-family:var(--font-mono);color:var(--accent);">~/.mux</code> &mdash; or a fully isolated directory via <code style="font-family:var(--font-mono);color:var(--accent);">MUX_CONFIG_DIR</code>. A typo in a config file is reported with the file, line, and column.</p>
+          <p style="color:var(--text-secondary);font-size:16px;margin-bottom:32px;line-height:1.65;">Sensible defaults on first run, and a setting for everything underneath. Config lives in plain JSON under <code style="font-family:var(--font-mono);color:var(--accent);">~/.mux</code>, or in a fully isolated directory via <code style="font-family:var(--font-mono);color:var(--accent);">MUX_CONFIG_DIR</code>. A typo in a config file is reported with the file, line, and column.</p>
           <div class="config-list">
             <div class="config-item">
               <span class="ci-num">01</span>
@@ -993,7 +1073,7 @@ h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
 {
   <span class="cm-str">"name"</span>: <span class="cm-str">"gpt-oss-local"</span>,
   <span class="cm-str">"adapterType"</span>: <span class="cm-str">"ollama"</span>,
-  <span class="cm-str">"baseUrl"</span>: <span class="cm-str">"http://localhost:11434"</span>,
+  <span class="cm-str">"baseUrl"</span>: <span class="cm-str">"http://127.0.0.1:11434"</span>,
   <span class="cm-str">"model"</span>: <span class="cm-str">"gpt-oss:120b"</span>,
   <span class="cm-str">"reasoningEffort"</span>: { <span class="cm-str">"level"</span>: <span class="cm-str">"high"</span> },
   <span class="cm-str">"autoApproveTools"</span>: <span class="cm-kw">false</span>,
@@ -1013,7 +1093,7 @@ h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
     <div class="section-head center fade-in">
       <span class="eyebrow">A closer look</span>
       <h2>Every knob, on every surface</h2>
-      <p>Endpoints, MCP servers, prompts, and profiles are all managed in-app &mdash; guided forms in the terminal, and the same managers natively in the desktop client.</p>
+      <p>Endpoints, MCP servers, prompts, and profiles are all managed in-app: guided forms in the terminal, and the same managers natively in the desktop client.</p>
     </div>
     <div class="gallery-grid">
 
@@ -1052,7 +1132,7 @@ h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
 
     <div class="code-block-wrap fade-in">
       <div class="cb-head">
-        <span class="cb-title">bash &mdash; run a task and stream structured events</span>
+        <span class="cb-title">bash: run a task and stream structured events</span>
         <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy" data-copy="mux print --output-format jsonl --output-last-message result.txt --yolo &quot;implement the feature described in TASK.md&quot;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
       </div>
 <pre><span class="cm-comment"># one machine-readable event per line: run_started, tool_call_*, task_plan_updated, run_completed</span>
@@ -1069,7 +1149,7 @@ claude mcp add mux -- mux mcp serve <span class="cm-flag">--approval-policy</spa
     <div class="sdk-tabs-grid">
       <div class="code-block-wrap fade-in">
         <div class="cb-head">
-          <span class="cb-title">TypeScript &mdash; @mux/sdk</span>
+          <span class="cb-title">TypeScript: @mux/sdk</span>
           <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy" data-copy="import { Mux } from &quot;@mux/sdk&quot;;&#10;const mux = new Mux({ yolo: true, sandbox: &quot;workspace-write&quot; });&#10;const result = await mux.run(&quot;implement the feature described in TASK.md&quot;);&#10;console.log(result.text, result.exitCode);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
         </div>
 <pre><span class="cm-kw">import</span> { Mux } <span class="cm-kw">from</span> <span class="cm-str">"@mux/sdk"</span>;
@@ -1082,7 +1162,7 @@ console.<span class="cm-fn">log</span>(result.text, result.exitCode);</pre>
 
       <div class="code-block-wrap fade-in d1">
         <div class="cb-head">
-          <span class="cb-title">Python &mdash; mux-sdk</span>
+          <span class="cb-title">Python: mux-sdk</span>
           <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy" data-copy="from mux_sdk import Mux, MuxOptions&#10;mux = Mux(MuxOptions(yolo=True, sandbox=&quot;workspace-write&quot;))&#10;result = mux.run(&quot;implement the feature described in TASK.md&quot;)&#10;print(result.text, result.exit_code)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
         </div>
 <pre><span class="cm-kw">from</span> mux_sdk <span class="cm-kw">import</span> Mux, MuxOptions
@@ -1117,11 +1197,15 @@ result = mux.<span class="cm-fn">run</span>(<span class="cm-str">"implement the 
 
       <div class="step fade-in d1">
         <div class="step-num">2</div>
-        <h3>Clone &amp; install</h3>
-        <p>One script folder per platform installs the CLI, the desktop app, and the tray agent. Defaults to .NET 10, falling back to .NET 8.</p>
-        <div class="cmd-row"><code>git clone &amp;&amp; install-tool</code>
-          <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy" data-copy="git clone https://github.com/jchristn/mux.git&#10;cd mux&#10;./scripts/macos/install-tool.sh   # or scripts/linux, scripts/wsl2, scripts\windows\install-tool.bat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
-        </div>
+        <h3>Install in one line</h3>
+        <p>Installs the <code>mux</code> command for your user, no admin rights, checked against the release's SHA256SUMS. For the desktop app and tray agent, use an <a href="https://github.com/jchristn/Mux/releases/latest" target="_blank" rel="noopener">installer</a>.</p>
+        <div class="cmd-row wrap"><code>curl -fsSL https://usemux.ai/install.sh | sh</code>
+          <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy" data-copy="curl -fsSL https://usemux.ai/install.sh | sh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
+        <p class="cmd-note">macOS and Linux</p>
+        <div class="cmd-row wrap"><code>irm https://usemux.ai/install.ps1 | iex</code>
+          <button class="copy-btn" onclick="copyCode(this)" aria-label="Copy" data-copy="irm https://usemux.ai/install.ps1 | iex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
+        <p class="cmd-note">Windows (PowerShell). <a href="https://github.com/jchristn/Mux/blob/main/scripts/install/install.sh" target="_blank" rel="noopener">Read install.sh</a> · <a href="https://github.com/jchristn/Mux/blob/main/scripts/install/install.ps1" target="_blank" rel="noopener">Read install.ps1</a></p>
+        <p class="cmd-note">Building from source instead? <code>git clone https://github.com/jchristn/mux.git</code>, then run <code>scripts/&lt;platform&gt;/install-tool</code> for the CLI, the desktop app, and the tray agent (.NET 10).</p>
       </div>
 
       <div class="step fade-in d2">
@@ -1152,19 +1236,19 @@ result = mux.<span class="cm-fn">run</span>(<span class="cm-str">"implement the 
         <div class="doc-icon">&#9881;&#65039;</div><h3>Configuration Reference</h3><p>Every setting in <code>endpoints.json</code>, <code>settings.json</code>, and <code>mcp-servers.json</code>.</p><span class="arrow">Read &rarr;</span>
       </a>
       <a href="https://github.com/jchristn/mux/blob/main/docs/REST_API.md" target="_blank" rel="noopener" class="doc-card fade-in d2">
-        <div class="doc-icon">&#128225;</div><h3>REST &amp; WebSocket API</h3><p>The token-guarded local API behind <code>mux serve</code> and the web dashboard &mdash; now with an OpenAPI 3.0 doc and Swagger UI.</p><span class="arrow">Read &rarr;</span>
+        <div class="doc-icon">&#128225;</div><h3>REST &amp; WebSocket API</h3><p>The token-guarded local API behind <code>mux serve</code> and the web dashboard, now with an OpenAPI 3.0 doc and Swagger UI.</p><span class="arrow">Read &rarr;</span>
       </a>
       <a href="https://github.com/jchristn/mux/blob/main/sdk/typescript/README.md" target="_blank" rel="noopener" class="doc-card fade-in">
         <div class="doc-icon">&#128230;</div><h3>TypeScript &amp; Python SDKs</h3><p>Thin drivers over the JSONL contract with typed events and multi-turn threads.</p><span class="arrow">Read &rarr;</span>
       </a>
       <a href="https://github.com/jchristn/mux/blob/main/docs/DESKTOP.md" target="_blank" rel="noopener" class="doc-card fade-in d1">
-        <div class="doc-icon">&#128421;&#65039;</div><h3>Desktop App Guide</h3><p>The Avalonia client &mdash; parallel tabs, command palette, localization, and in-app config.</p><span class="arrow">Read &rarr;</span>
+        <div class="doc-icon">&#128421;&#65039;</div><h3>Desktop App Guide</h3><p>The Avalonia client: parallel tabs, command palette, localization, and in-app config.</p><span class="arrow">Read &rarr;</span>
       </a>
       <a href="https://github.com/jchristn/mux/blob/main/docs/VSCODE.md" target="_blank" rel="noopener" class="doc-card fade-in d2">
-        <div class="doc-icon">&#128187;</div><h3>VS Code Extension</h3><p>The editor extension &mdash; chat panel, in-editor approvals, inline commands, context, and shared sessions.</p><span class="arrow">Read &rarr;</span>
+        <div class="doc-icon">&#128187;</div><h3>VS Code Extension</h3><p>The editor extension: chat panel, in-editor approvals, inline commands, context, and shared sessions.</p><span class="arrow">Read &rarr;</span>
       </a>
       <a href="https://github.com/jchristn/mux/blob/main/CHANGELOG.md" target="_blank" rel="noopener" class="doc-card fade-in d2">
-        <div class="doc-icon">&#128220;</div><h3>Changelog</h3><p>What's new across every release &mdash; the project moves fast.</p><span class="arrow">Read &rarr;</span>
+        <div class="doc-icon">&#128220;</div><h3>Changelog</h3><p>What's new across every release. The project moves fast.</p><span class="arrow">Read &rarr;</span>
       </a>
     </div>
   </div>
@@ -1194,7 +1278,7 @@ result = mux.<span class="cm-fn">run</span>(<span class="cm-str">"implement the 
     <div class="footer-inner">
       <div class="footer-about">
         <div class="footer-brand"><img src="assets/logo-green.png" alt="mux"></div>
-        <p>A Claude Code&ndash;class AI coding agent that runs on the backend and model you choose &mdash; terminal, web, desktop, or headless. Backend-agnostic, endlessly configurable, and open source under the MIT license. Built with .NET.</p>
+        <p>A Claude Code&ndash;class AI coding agent that runs on the backend and model you choose: terminal, web, desktop, or headless. Backend-agnostic, endlessly configurable, and open source under the MIT license. Built with .NET.</p>
       </div>
       <div class="footer-col">
         <h4>Product</h4>
